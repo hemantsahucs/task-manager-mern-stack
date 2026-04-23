@@ -4,15 +4,6 @@ A full-featured, production-ready **Task Management Web Application** built with
 
 ---
 
-## 🚀 Live Demo
-
-| Service | URL |
-|---------|-----|
-| Frontend | `https://taskmanager.vercel.app` *(replace with your URL)* |
-| Backend API | `https://taskmanager-api.onrender.com` *(replace with your URL)* |
-
----
-
 ## 🛠 Tech Stack
 
 | Layer | Technology |
@@ -235,64 +226,4 @@ All task routes require: `Authorization: Bearer <token>`
 { "success": true, "token": "eyJ...", "user": { "id": "...", "name": "Jane Doe", "email": "jane@example.com" } }
 ```
 
-### Task Endpoints
 
-| Method | Route | Description |
-|--------|-------|-------------|
-| GET | `/tasks` | Get all tasks (supports query params) |
-| GET | `/tasks/stats` | Get task statistics |
-| GET | `/tasks/:id` | Get single task |
-| POST | `/tasks` | Create a task |
-| PUT | `/tasks/:id` | Update a task |
-| PATCH | `/tasks/:id/toggle` | Toggle completion |
-| DELETE | `/tasks/:id` | Delete a task |
-| DELETE | `/tasks/completed` | Delete all completed tasks |
-
-**GET /tasks — Query Parameters**
-
-| Param | Values | Description |
-|-------|--------|-------------|
-| `status` | `pending`, `completed` | Filter by status |
-| `priority` | `Low`, `Medium`, `High` | Filter by priority |
-| `search` | string | Search title & description |
-| `sort` | `newest`, `oldest`, `priority`, `dueDate` | Sort order |
-
-**POST /tasks — Request Body**
-```json
-{
-  "title": "Buy groceries",       // required, max 100 chars
-  "description": "Milk and eggs", // optional, max 500 chars
-  "priority": "Medium",           // Low | Medium | High (default: Medium)
-  "dueDate": "2025-12-31"         // optional ISO date
-}
-```
-
-**GET /tasks/stats — Response**
-```json
-{
-  "success": true,
-  "stats": {
-    "total": 12,
-    "completed": 5,
-    "pending": 7,
-    "overdue": 2
-  }
-}
-```
-
----
-
-## 🔐 Security
-
-- Passwords hashed with **bcrypt** (12 rounds)
-- JWT tokens signed with a secret key, expire in 7 days
-- All task routes verify JWT in `Authorization: Bearer` header
-- Ownership verified before update/delete (prevents cross-user data access)
-- Environment variables used for all sensitive config
-- CORS configured to accept requests from the frontend URL only
-
----
-
-## 📄 License
-
-MIT — free for personal and commercial use.
